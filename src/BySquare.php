@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /**
@@ -77,16 +78,15 @@ class BySquare
         if ($this->debug) {
             $this->getOutput()->writeln(sprintf('bysquare debug: encodedData: %s', $qrData));
         }
-        $qrBuilder = \Endroid\QrCode\Builder\Builder
-            ::create()
+        $qrBuilder = \Endroid\QrCode\Builder\Builder::create()
             ->writer(new \Endroid\QrCode\Writer\PngWriter())
             ->writerOptions([])
             ->data($qrData)
             ->encoding(new \Endroid\QrCode\Encoding\Encoding('UTF-8'))
-            ->errorCorrectionLevel(new \Endroid\QrCode\ErrorCorrectionLevel\ErrorCorrectionLevelHigh())
+            ->errorCorrectionLevel(\Endroid\QrCode\ErrorCorrectionLevel::High)
             ->size($this->qrSizePx)
             ->margin(3)
-            ->roundBlockSizeMode(new \Endroid\QrCode\RoundBlockSizeMode\RoundBlockSizeModeMargin());
+            ->roundBlockSizeMode(\Endroid\QrCode\RoundBlockSizeMode::Margin);
 
         $result = $qrBuilder->build();
 
@@ -102,7 +102,6 @@ class BySquare
         \Endroid\QrCode\Logo\LogoInterface $logo,
         \Endroid\QrCode\Writer\Result\PngResult $result
     ): \Endroid\QrCode\Writer\Result\PngResult {
-        /** @var resource $image */
         $qrImage = $result->getImage();
 
         $logoImageData = \Endroid\QrCode\ImageData\LogoImageData::createForLogo($logo);
@@ -136,7 +135,7 @@ class BySquare
         );
 
 
-        return new \Endroid\QrCode\Writer\Result\PngResult($resizedCanvasQr);
+        return new \Endroid\QrCode\Writer\Result\PngResult($result->getMatrix(), $resizedCanvasQr);
     }
 
     public function decodeQrData(string $qrString): array
@@ -190,7 +189,7 @@ class BySquare
         return [
             0 => ['pty'],              // PTY for stdin
             1 => ['pty'],              // PTY for stdout
-            2 => ['pty']               // PTY for stderr
+            2 => ['pty'],               // PTY for stderr
         ];
     }
 

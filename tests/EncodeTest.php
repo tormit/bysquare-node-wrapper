@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @author Tormi Talv <tormi.talv@sportlyzer.com> 2022
  * @since 2022-08-26 14:28:17
